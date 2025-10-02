@@ -1,0 +1,1837 @@
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClarityPoint - Workplace Communication Game. Provided by Clear Path Solutions. </title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            max-width: 1000px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 40px;
+            position: relative;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #5a67d8;
+            margin-bottom: 10px;
+        }
+
+        .tagline {
+            color: #718096;
+            font-size: 1.1rem;
+        }
+
+        .btn-about {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: transparent;
+            border: 1px solid #5a67d8;
+            color: #5a67d8;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-about:hover {
+            background: #5a67d8;
+            color: white;
+        }
+
+        .about-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .about-modal {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .about-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #718096;
+        }
+
+        .about-close:hover {
+            color: #2d3748;
+        }
+
+        .about-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 20px;
+        }
+
+        .about-text {
+            color: #4a5568;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .home-screen {
+            text-align: center;
+        }
+
+        .home-description {
+            font-size: 1.1rem;
+            color: #4a5568;
+            line-height: 1.6;
+            margin: 30px 0;
+        }
+
+        .scenario-choice {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .choice-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 30px 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 200px;
+            flex: 1;
+            max-width: 280px;
+        }
+
+        .choice-card:hover {
+            border-color: #5a67d8;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(90, 103, 216, 0.15);
+        }
+
+        .choice-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .choice-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .choice-subtitle {
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+
+        .search-section {
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .search-box {
+            width: 100%;
+            max-width: 500px;
+            padding: 15px 20px;
+            font-size: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .search-box:focus {
+            border-color: #5a67d8;
+        }
+
+        .scenario-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .scenario-card {
+            background: #f7fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+        }
+
+        .scenario-card:hover {
+            border-color: #5a67d8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(90, 103, 216, 0.15);
+        }
+
+        .scenario-card.selected {
+            border-color: #5a67d8;
+            background: #edf2f7;
+        }
+
+        .scenario-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 8px;
+        }
+
+        .scenario-description {
+            font-size: 0.95rem;
+            color: #4a5568;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .scenario-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: #e2e8f0;
+            color: #4a5568;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        .tag.highlight {
+            background: #5a67d8;
+            color: white;
+        }
+
+        .game-modes {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .mode-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 160px;
+            flex: 1;
+            max-width: 200px;
+        }
+
+        .mode-card:hover {
+            border-color: #5a67d8;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(90, 103, 216, 0.15);
+        }
+
+        .mode-card.selected {
+            border-color: #5a67d8;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .mode-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .mode-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .mode-subtitle {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-bottom: 10px;
+        }
+
+        .option:hover {
+            border-color: #5a67d8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(90, 103, 216, 0.15);
+        }
+
+        .option.selected {
+            border-color: #5a67d8;
+            background: #edf2f7;
+        }
+
+        .assessment-box {
+            background: #fff5cd;
+            border: 1px solid #f6e05e;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .assessment-title {
+            font-weight: 600;
+            color: #744210;
+            margin-bottom: 8px;
+        }
+
+        .assessment-main {
+            color: #744210;
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            line-height: 1.4;
+            font-weight: 600;
+        }
+
+        .assessment-disclaimer {
+            color: #744210;
+            font-size: 0.85rem;
+            border-top: 1px solid #f6e05e;
+            padding-top: 8px;
+        }
+
+        .feedback-section {
+            background: #f0fff4;
+            border: 1px solid #9ae6b4;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .feedback-title {
+            color: #276749;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            background: #5a67d8;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            background: #4c51bf;
+        }
+
+        .btn:disabled {
+            background: #a0aec0;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e0;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .progress-bar {
+            background: #e2e8f0;
+            height: 8px;
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #48bb78, #38a169);
+            height: 100%;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        .session-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .session-info {
+            font-size: 0.9rem;
+            color: #718096;
+        }
+
+        .question {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #2d3748;
+            margin: 20px 0 15px 0;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                padding: 20px;
+            }
+            .scenario-choice, .game-modes {
+                flex-direction: column;
+                align-items: center;
+            }
+            .choice-card, .mode-card {
+                max-width: 100%;
+                width: 100%;
+            }
+            .btn-about {
+                position: static;
+                margin-top: 10px;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">ClarityPoint</div>
+            <div class="tagline">Navigate workplace conversations with confidence</div>
+            <button class="btn-about" onclick="showAbout()">About</button>
+        </div>
+
+        <!-- Home Screen -->
+        <div id="homeScreen" class="home-screen">
+            <div class="home-description">
+                Navigate workplace conversations with confidence through realistic scenarios and personalized insights.
+            </div>
+            
+            <div class="scenario-choice">
+                <div class="choice-card" onclick="startApp()">
+                    <div class="choice-icon">🚀</div>
+                    <div class="choice-title">Start</div>
+                    <div class="choice-subtitle">Explore workplace scenarios</div>
+                </div>
+                
+                <div class="choice-card" onclick="viewSessions()">
+                    <div class="choice-icon">📊</div>
+                    <div class="choice-title">View Past Sessions</div>
+                    <div class="choice-subtitle">Track your progress and insights</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scenario Selection Screen -->
+        <div id="scenarioScreen" class="hidden">
+            <div class="search-section">
+                <input type="text" class="search-box" placeholder="Search scenarios... (try: 'credit', 'workload', 'manager')" id="searchBox" oninput="filterScenarios()">
+            </div>
+            
+            <div class="scenario-grid" id="scenarioGrid">
+                <!-- Scenarios will be populated by JavaScript -->
+            </div>
+            
+            <div id="modeSelectionSection" style="display: none;">
+                <h3 style="text-align: center; color: #2d3748; margin: 30px 0 20px 0;">Choose Your Mode</h3>
+                
+                <div class="game-modes">
+                    <div class="mode-card" onclick="selectMode('rapid')">
+                        <div class="mode-icon">⚡</div>
+                        <div class="mode-title">Rapid Fire</div>
+                        <div class="mode-subtitle">Trust your gut</div>
+                    </div>
+                    
+                    <div class="mode-card" onclick="selectMode('guided')">
+                        <div class="mode-icon">🎯</div>
+                        <div class="mode-title">Guided Journey</div>
+                        <div class="mode-subtitle">Step by step</div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <button id="startGameBtn" class="btn" onclick="startSelectedGame()" style="display: none;">Start Game</button>
+                    <button class="btn btn-secondary" onclick="goHome()">Back to Home</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="gameScreen" class="hidden">
+            <div class="session-header">
+                <div class="session-info">Session: <span id="sessionName"></span></div>
+                <div class="session-info">Progress: <span id="currentStepDisplay">1</span>/5</div>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="scenario-card">
+                <div class="scenario-title" id="scenarioTitle">Getting Started</div>
+                <div class="scenario-description" id="scenarioText">Loading scenario...</div>
+            </div>
+
+            <div class="question" id="questionText">What's your initial reaction?</div>
+
+            <div id="optionsContainer">
+                <!-- Options will be populated by JavaScript -->
+            </div>
+
+            <div id="assessmentBox" class="assessment-box hidden">
+                <div class="assessment-title">What this may indicate</div>
+                <div class="assessment-main" id="assessmentMain"></div>
+                <div class="assessment-disclaimer">
+                    *This is an AI-assisted assessment for reflection, not a professional diagnosis.
+                </div>
+            </div>
+
+            <div id="feedbackSection" class="feedback-section hidden">
+                <div class="feedback-title">Response Perspective</div>
+                <div id="feedbackText">Feedback will appear here...</div>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn" id="nextBtn" onclick="nextStep()" disabled="">Continue</button>
+                <button class="btn btn-secondary" onclick="goHome()">Back to Home</button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="resultsScreen" class="hidden">
+            <div style="text-align: center; margin-bottom: 30px;">
+                <div style="font-size: 4rem; margin-bottom: 10px;">🎉</div>
+                <div style="font-size: 2.2rem; font-weight: 700; color: #38a169; margin-bottom: 5px;">Session Complete!</div>
+                <div style="font-size: 1.1rem; color: #718096;">You've successfully navigated this workplace scenario</div>
+            </div>
+            
+            <div class="scenario-card">
+                <div class="scenario-title">Your Journey Summary</div>
+                <div id="resultsText">
+                    You've worked through this scenario thoughtfully. The decision is ultimately yours to make.
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn" onclick="goHome()">Try Another Scenario</button>
+                <button class="btn btn-secondary" onclick="viewSessions()">View Sessions</button>
+            </div>
+        </div>
+
+        <!-- About Modal -->
+        <div id="aboutOverlay" class="about-overlay hidden">
+            <div class="about-modal">
+                <button class="about-close" onclick="closeAbout()">×</button>
+                <div class="about-title">About ClarityPoint</div>
+                <div class="about-text">
+                    ClarityPoint is designed for those challenging workplace moments when you know something needs to be said, but you're not sure how — or even if you should say it.
+                </div>
+                <div class="about-text">
+                    <strong>In the moment:</strong> When you're facing a difficult situation, use ClarityPoint to quickly process your thoughts and get perspective on the best path forward. It's not about right/wrong, it's about trying to see different perspectives and be clear on your own intentions.
+                </div>
+                <div class="about-text">
+                    <strong>For practice:</strong> Work through scenarios before they happen in real life. Build your confidence and explore different approaches in a safe environment.
+                </div>
+                <div class="about-text">
+                    <strong>To understand others:</strong> Share scenarios with colleagues or use in team discussions to understand different communication styles and decision-making approaches. Struggling with someone specific? Try to answer as you think they would answer, you may find something that helps. 
+                </div>
+                <div class="about-text">
+                    Our tool helps give you perspectives to consider, either challenging your own thinking or helping to see what others may be feeling or thinking. Less about answers, the goal is to help you feel confident in whatever decisions you make knowing you have considered other perspectives.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Core game state - declared globally
+        var currentStep = 0;
+        var selectedAnswers = [];
+        var currentScenario = null;
+        var selectedMode = null;
+        var selectedScenarioId = null;
+        var gameTimer = null;
+
+        // Complete scenarios data
+        var scenarios = [
+            {
+                id: 'taking-credit',
+                title: 'Taking Credit',
+                description: 'Your colleague has been taking credit for ideas you\'ve contributed in team meetings. This has happened three times now, and it\'s starting to affect how others perceive your contributions.',
+                tags: ['credit', 'recognition', 'teamwork', 'fairness'],
+                keywords: ['credit', 'ideas', 'recognition', 'stealing', 'colleague', 'team meetings'],
+                steps: [
+                    {
+                        question: "What's your gut reaction when this happens?",
+                        options: [
+                            { text: "I feel frustrated and want to call them out immediately", value: "emotional_immediate" },
+                            { text: "I think I should document this and build a case", value: "logical_systematic" },
+                            { text: "Maybe I'm overthinking it - it's probably not intentional", value: "avoidant_minimize" },
+                            { text: "I want to make sure everyone knows it was actually my idea", value: "emotional_defensive" }
+                        ]
+                    },
+                    {
+                        question: "When you imagine addressing this, what concerns you most?",
+                        options: [
+                            { text: "That I'll sound petty or create unnecessary drama", value: "social_harmony" },
+                            { text: "That nothing will change and I'll just damage our relationship", value: "effectiveness_doubt" },
+                            { text: "That I don't have enough evidence to make my case", value: "logical_preparation" },
+                            { text: "That they'll turn it around and make me look bad", value: "defensive_anticipation" }
+                        ]
+                    },
+                    {
+                        question: "If you don't address this directly, what might happen?",
+                        options: [
+                            { text: "It'll probably resolve itself naturally", value: "passive_optimism" },
+                            { text: "I'll become increasingly resentful and it'll affect my work", value: "emotional_awareness" },
+                            { text: "My contributions will continue to be undervalued", value: "logical_consequences" },
+                            { text: "I'll find ways to work around them in the future", value: "strategic_avoidance" }
+                        ]
+                    },
+                    {
+                        question: "What would be most helpful for you professionally in the long run?",
+                        options: [
+                            { text: "Having a direct conversation about this pattern", value: "direct_professional" },
+                            { text: "Speaking with my manager about how to handle this", value: "escalation_guidance" },
+                            { text: "Finding ways to make my contributions more visible", value: "strategic_visibility" },
+                            { text: "Getting advice from a trusted colleague", value: "peer_consultation" }
+                        ]
+                    },
+                    {
+                        question: "How ready do you feel to take action on this?",
+                        options: [
+                            { text: "I'm ready to address it directly this week", value: "ready_direct" },
+                            { text: "I want to practice what I'll say first", value: "prepare_practice" },
+                            { text: "I think I need to talk it through with someone first", value: "consultation_first" },
+                            { text: "I'm still not sure this is worth addressing", value: "uncertain_action" }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'micromanager',
+                title: 'Micromanaging Boss',
+                description: 'Your boss checks in multiple times daily, questions every decision, and requires approval for minor tasks. You feel stifled and your productivity is suffering.',
+                tags: ['management', 'autonomy', 'productivity', 'boundaries'],
+                keywords: ['micromanage', 'boss', 'autonomy', 'control', 'productivity', 'supervision'],
+                steps: [
+                    {
+                        question: "How does the micromanaging make you feel?",
+                        options: [
+                            { text: "Frustrated and untrusted, like I'm being treated as incompetent", value: "emotional_frustration" },
+                            { text: "I understand they want quality work, but the process is inefficient", value: "logical_understanding" },
+                            { text: "Maybe I haven't proven myself yet and need to earn more trust", value: "self_doubt" },
+                            { text: "It's making me anxious and second-guess every decision", value: "confidence_erosion" }
+                        ]
+                    },
+                    {
+                        question: "What do you think is driving their behavior?",
+                        options: [
+                            { text: "They're probably under pressure and worried about outcomes", value: "pressure_understanding" },
+                            { text: "This might be their management style - they may not realize the impact", value: "style_awareness" },
+                            { text: "They might not trust my abilities or experience level", value: "trust_deficit" },
+                            { text: "They could be dealing with their own insecurities about delegation", value: "insecurity_projection" }
+                        ]
+                    },
+                    {
+                        question: "What's the biggest impact on your work?",
+                        options: [
+                            { text: "I spend more time reporting than actually working", value: "efficiency_loss" },
+                            { text: "I'm losing confidence in my own judgment and abilities", value: "confidence_impact" },
+                            { text: "I'm not learning or growing because I can't make decisions", value: "development_stagnation" },
+                            { text: "The constant interruptions break my focus and flow", value: "concentration_disruption" }
+                        ]
+                    },
+                    {
+                        question: "How might you approach this constructively?",
+                        options: [
+                            { text: "Schedule regular check-ins to provide updates proactively", value: "proactive_communication" },
+                            { text: "Ask for clarification on decision-making authority and boundaries", value: "boundary_clarification" },
+                            { text: "Request a conversation about working styles and preferences", value: "style_discussion" },
+                            { text: "Demonstrate reliability by over-communicating initially to build trust", value: "trust_building" }
+                        ]
+                    },
+                    {
+                        question: "What would indicate progress in this situation?",
+                        options: [
+                            { text: "Longer periods between check-ins and more decision-making freedom", value: "autonomy_increase" },
+                            { text: "Better understanding of their concerns and expectations", value: "expectation_clarity" },
+                            { text: "Improved working relationship and mutual trust", value: "relationship_improvement" },
+                            { text: "My own confidence and job satisfaction returning", value: "personal_restoration" }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'unfair-workload',
+                title: 'Unfair Workload Distribution',
+                description: 'You consistently receive more assignments than your peers and work longer hours while others leave on time. It\'s affecting your work-life balance and motivation.',
+                tags: ['workload', 'fairness', 'boundaries', 'stress'],
+                keywords: ['unfair', 'workload', 'assignments', 'overtime', 'balance', 'stress'],
+                steps: [
+                    {
+                        question: "How do you feel about the workload imbalance?",
+                        options: [
+                            { text: "I'm frustrated and feel taken advantage of", value: "emotional_exploitation" },
+                            { text: "Maybe I'm more capable, so they give me more work", value: "rationalize_competence" },
+                            { text: "I should track the hours and present data to my manager", value: "logical_documentation" },
+                            { text: "I don't want to complain and seem like I can't handle it", value: "fear_perception" }
+                        ]
+                    },
+                    {
+                        question: "What do you think is causing this situation?",
+                        options: [
+                            { text: "My manager doesn't realize how much I'm actually doing", value: "awareness_gap" },
+                            { text: "I'm too good at saying yes and others are better at saying no", value: "boundary_weakness" },
+                            { text: "There might be favoritism or politics at play", value: "political_dynamics" },
+                            { text: "The workload distribution system is broken or unfair", value: "system_failure" }
+                        ]
+                    },
+                    {
+                        question: "How is this affecting your work and personal life?",
+                        options: [
+                            { text: "I'm burning out and my work quality is starting to decline", value: "burnout_impact" },
+                            { text: "My personal relationships are suffering from long work hours", value: "life_balance" },
+                            { text: "I'm resentful toward colleagues who have lighter loads", value: "colleague_resentment" },
+                            { text: "I'm considering looking for another job", value: "exit_consideration" }
+                        ]
+                    },
+                    {
+                        question: "What would be the best way to address this?",
+                        options: [
+                            { text: "Request a meeting with my manager to discuss workload distribution", value: "direct_manager" },
+                            { text: "Start documenting my hours and comparing with peers", value: "evidence_building" },
+                            { text: "Learn to say no to additional requests more often", value: "boundary_setting" },
+                            { text: "Discuss with HR about fair work distribution policies", value: "hr_consultation" }
+                        ]
+                    },
+                    {
+                        question: "What outcome would you most want to achieve?",
+                        options: [
+                            { text: "Equal work distribution among team members at my level", value: "equity_achievement" },
+                            { text: "Recognition and compensation for my extra contributions", value: "compensation_request" },
+                            { text: "Better boundaries and work-life balance", value: "balance_restoration" },
+                            { text: "Clear expectations and workload transparency", value: "clarity_systems" }
+                        ]
+                    }
+                ]
+            },
+
+            {
+                id: 'underperformer',
+                title: 'Underperforming Colleague',
+                description: 'Your team member consistently misses deadlines and delivers subpar work.',
+                tags: ['performance', 'deadlines', 'teamwork'],
+                keywords: ['underperform', 'deadlines', 'quality', 'team'],
+                steps: [
+                    {
+                        question: "What's your first instinct?",
+                        options: [
+                            { text: "Have a direct conversation", value: "direct_address" },
+                            { text: "They might need support", value: "supportive_approach" },
+                            { text: "Management should handle this", value: "escalation_preferred" },
+                            { text: "I'll work around them", value: "avoidant_compensation" }
+                        ]
+                    },
+                    {
+                        question: "What concerns you?",
+                        options: [
+                            { text: "I'll seem controlling", value: "perception_worry" },
+                            { text: "They'll get defensive", value: "conflict_anticipation" },
+                            { text: "I lack authority", value: "authority_limitation" },
+                            { text: "Could damage relationship", value: "relationship_risk" }
+                        ]
+                    },
+                    {
+                        question: "What do you believe is the team impact?",
+                        options: [
+                            { text: "Leadership credibility suffers", value: "leadership_credibility" },
+                            { text: "Team morale drops", value: "team_morale" },
+                            { text: "Sets bad precedent", value: "standard_erosion" },
+                            { text: "Others reduce effort", value: "performance_leveling" }
+                        ]
+                    },
+                    {
+                        question: "If you are making the decision, what is the best approach?",
+                        options: [
+                            { text: "Offer help and resources", value: "supportive_intervention" },
+                            { text: "Document and escalate", value: "formal_escalation" },
+                            { text: "Peer conversation", value: "peer_feedback" },
+                            { text: "Suggest they talk to manager", value: "self_escalation" }
+                        ]
+                    },
+                    {
+                        question: "What would be a successful outcome?",
+                        options: [
+                            { text: "Performance improves", value: "performance_improvement" },
+                            { text: "Management handles it", value: "proper_management" },
+                            { text: "Team dynamics improve", value: "team_harmony" },
+                            { text: "I learn from this", value: "skill_development" }
+                        ]
+                    }
+                ]
+            },
+{
+                id: 'difficult-feedback',
+                title: 'Delivering Difficult Feedback',
+                description: 'You need to give performance feedback to an employee who has been with the company longer than you and is defensive about criticism.',
+                tags: ['management', 'feedback', 'performance', 'authority'],
+                keywords: ['feedback', 'manager', 'performance review', 'defensive', 'criticism'],
+                steps: [
+                    {
+                        question: "What concerns you most about this conversation?",
+                        options: [
+                            { text: "They have more tenure and might not respect my authority", value: "authority_concern" },
+                            { text: "They'll become defensive and shut down", value: "defensive_anticipation" },
+                            { text: "I'll damage our working relationship", value: "relationship_risk" },
+                            { text: "They might escalate to HR or senior leadership", value: "escalation_fear" }
+                        ]
+                    },
+                    {
+                        question: "How do you typically handle giving critical feedback?",
+                        options: [
+                            { text: "I soften it too much and the message gets lost", value: "over_softening" },
+                            { text: "I'm direct but worry I come across as harsh", value: "direct_approach" },
+                            { text: "I document everything and stick to facts", value: "evidence_based" },
+                            { text: "I sandwich it between positive comments", value: "sandwich_method" }
+                        ]
+                    },
+                    {
+                        question: "What's your goal for this conversation?",
+                        options: [
+                            { text: "Genuine performance improvement", value: "improvement_focus" },
+                            { text: "Document issues in case it escalates later", value: "documentation_priority" },
+                            { text: "Make them aware without damaging morale", value: "awareness_balance" },
+                            { text: "Set clear expectations and boundaries", value: "boundary_setting" }
+                        ]
+                    },
+                    {
+                        question: "How will you handle if they become defensive?",
+                        options: [
+                            { text: "Stay calm and refocus on specific examples", value: "stay_factual" },
+                            { text: "Acknowledge their feelings and pause if needed", value: "empathetic_approach" },
+                            { text: "Remind them this is part of my job as their manager", value: "assert_authority" },
+                            { text: "End the conversation and reschedule", value: "defer_approach" }
+                        ]
+                    },
+                    {
+                        question: "What support do you need as a manager?",
+                        options: [
+                            { text: "Coaching on difficult conversation techniques", value: "skill_development" },
+                            { text: "Backup from my own manager or HR", value: "organizational_support" },
+                            { text: "Confidence that I'm doing the right thing", value: "validation_seeking" },
+                            { text: "Clear company policies to reference", value: "policy_support" }
+                        ]
+                    }
+                ]
+            },
+{
+                id: 'team-conflict',
+                title: 'Managing Team Conflict',
+                description: 'Two of your team members are in conflict. It\'s affecting team dynamics and one has come to you asking to not work with the other.',
+                tags: ['management', 'conflict', 'team dynamics', 'mediation'],
+                keywords: ['manager', 'conflict', 'team', 'mediation', 'dispute'],
+                steps: [
+                    {
+                        question: "What's your initial reaction?",
+                        options: [
+                            { text: "I need to mediate and resolve this immediately", value: "immediate_intervention" },
+                            { text: "They're adults, they should work it out themselves", value: "hands_off_approach" },
+                            { text: "I should hear both sides before deciding", value: "investigative_approach" },
+                            { text: "This is affecting the team, I need to take charge", value: "authoritative_approach" }
+                        ]
+                    },
+                    {
+                        question: "What concerns you most?",
+                        options: [
+                            { text: "Taking sides and appearing to play favorites", value: "favoritism_concern" },
+                            { text: "The conflict spreading to others on the team", value: "contagion_worry" },
+                            { text: "Having to make unpopular decisions", value: "popularity_concern" },
+                            { text: "Not knowing all the facts or history", value: "information_gap" }
+                        ]
+                    },
+                    {
+                        question: "How do you typically handle interpersonal conflicts?",
+                        options: [
+                            { text: "Bring everyone together to talk it through", value: "group_mediation" },
+                            { text: "Individual conversations first, then joint meeting", value: "staged_approach" },
+                            { text: "Set clear boundaries and expect professionalism", value: "professional_standard" },
+                            { text: "Try to avoid getting involved unless necessary", value: "minimal_involvement" }
+                        ]
+                    },
+                    {
+                        question: "What outcome would be realistic?",
+                        options: [
+                            { text: "They become friendly colleagues again", value: "relationship_repair" },
+                            { text: "They can work together professionally if not warmly", value: "functional_coexistence" },
+                            { text: "We restructure work to minimize their interaction", value: "structural_solution" },
+                            { text: "One of them may need to move to another team", value: "separation_consideration" }
+                        ]
+                    },
+                    {
+                        question: "What do you need to handle this effectively?",
+                        options: [
+                            { text: "Training in conflict resolution techniques", value: "skill_building" },
+                            { text: "Support from HR or senior management", value: "organizational_backup" },
+                            { text: "More information about what actually happened", value: "fact_finding" },
+                            { text: "Clear policies on workplace behavior to reference", value: "policy_framework" }
+                        ]
+                    }
+                ]
+            },
+{
+                id: 'promotion-passed',
+                title: 'Passed Over for Promotion',
+                description: 'You were passed over for a promotion. A less experienced colleague got the role and you\'re questioning your future.',
+                tags: ['promotion', 'career', 'fairness', 'recognition'],
+                keywords: ['promotion', 'passed over', 'career', 'advancement', 'unfair'],
+                steps: [
+                    {
+                        question: "Immediate reaction?",
+                        options: [
+                            { text: "I'm angry, this is unfair", value: "emotional_anger" },
+                            { text: "Need to understand what I'm missing", value: "logical_analysis" },
+                            { text: "Maybe I wasn't ready", value: "self_doubt" },
+                            { text: "Time to look elsewhere", value: "exit_strategy" }
+                        ]
+                    },
+                    {
+                        question: "Why do you think you didn't get it?",
+                        options: [
+                            { text: "Politics and favoritism", value: "political_factors" },
+                            { text: "Didn't communicate achievements well", value: "visibility_gap" },
+                            { text: "Company doesn't value my work", value: "culture_mismatch" },
+                            { text: "Need to develop specific skills", value: "skill_gap" }
+                        ]
+                    },
+                    {
+                        question: "Which is your biggest career concern now?",
+                        options: [
+                            { text: "Will keep being overlooked", value: "pattern_concern" },
+                            { text: "Wasted time here", value: "investment_regret" },
+                            { text: "Don't understand what it takes", value: "clarity_lack" },
+                            { text: "Motivation will suffer", value: "motivation_impact" }
+                        ]
+                    },
+                    {
+                        question: "Objectivley, what is the most productive next step?",
+                        options: [
+                            { text: "Request feedback on the decision", value: "feedback_seeking" },
+                            { text: "Make contributions more visible", value: "visibility_strategy" },
+                            { text: "Explore opportunities elsewhere", value: "external_options" },
+                            { text: "Career planning with manager", value: "internal_planning" }
+                        ]
+                    },
+                    {
+                        question: "What will your attitude be towards the promoted person?",
+                        options: [
+                            { text: "Support them professionally", value: "gracious_professional" },
+                            { text: "Minimal interaction", value: "limited_interaction" },
+                            { text: "Use as motivation", value: "competitive_motivation" },
+                            { text: "Learn from their success", value: "learning_opportunity" }
+                        ]
+                    }
+                ]
+            },
+{
+                
+                id: 'burnout',
+                title: 'Experiencing Burnout',
+                description: 'You\'re exhausted, cynical about work, and your performance is slipping. You can\'t remember the last time you felt energized about your job.',
+                tags: ['burnout', 'wellbeing', 'mental health', 'stress'],
+                keywords: ['burnout', 'exhausted', 'stressed', 'overwhelmed', 'tired'],
+                steps: [
+                    {
+                        question: "What's the biggest sign you're burned out?",
+                        options: [
+                            { text: "Physical exhaustion no amount of rest fixes", value: "physical_exhaustion" },
+                            { text: "Cynical and negative about everything", value: "cynicism" },
+                            { text: "Can't focus or do good work anymore", value: "performance_decline" },
+                            { text: "Don't care about things that used to matter", value: "apathy" }
+                        ]
+                    },
+                    {
+                        question: "What's driving your burnout?",
+                        options: [
+                            { text: "Overwhelming workload with no end in sight", value: "workload_overload" },
+                            { text: "Lack of control or autonomy", value: "control_deficit" },
+                            { text: "Work doesn't align with my values", value: "values_mismatch" },
+                            { text: "No recognition or appreciation", value: "recognition_deficit" }
+                        ]
+                    },
+                    {
+                        question: "What have you tried?",
+                        options: [
+                            { text: "Working harder to push through it", value: "push_through" },
+                            { text: "Taking time off but it doesn't help", value: "ineffective_rest" },
+                            { text: "Nothing yet, just surviving day to day", value: "no_action" },
+                            { text: "Setting boundaries but they don't stick", value: "boundary_attempts" }
+                        ]
+                    },
+                    {
+                        question: "What feels most difficult right now?",
+                        options: [
+                            { text: "Admitting I can't handle this", value: "pride_barrier" },
+                            { text: "Asking for help or accommodations", value: "help_seeking_difficulty" },
+                            { text: "Making changes when I need the income", value: "financial_constraint" },
+                            { text: "Knowing what would actually help", value: "solution_uncertainty" }
+                        ]
+                    },
+                    {
+                        question: "What would meaningful improvement look like?",
+                        options: [
+                            { text: "Reduced workload and realistic expectations", value: "workload_reduction" },
+                            { text: "Time off to truly recover", value: "extended_rest" },
+                            { text: "Finding meaning and purpose again", value: "meaning_restoration" },
+                            { text: "Maybe this job isn't right for me anymore", value: "role_reconsideration" }
+                        ]
+                    }
+                ]
+            },
+{
+                id: 'workplace-discrimination',
+                title: 'Experiencing Discrimination',
+                description: 'You\'ve noticed patterns of discriminatory behavior in how you\'re treated compared to colleagues.',
+                tags: ['discrimination', 'fairness', 'ethics', 'reporting'],
+                keywords: ['discrimination', 'bias', 'unfair', 'treatment', 'protected'],
+                steps: [
+                    {
+                        question: "How certain are you discrimination is occurring?",
+                        options: [
+                            { text: "Clear patterns I can document", value: "pattern_recognition" },
+                            { text: "Specific incidents, but maybe reading into it", value: "incident_uncertainty" },
+                            { text: "Others have similar experiences", value: "shared_experiences" },
+                            { text: "Subtle but consistently different treatment", value: "subtle_consistency" }
+                        ]
+                    },
+                    {
+                        question: "Main concern about addressing it?",
+                        options: [
+                            { text: "Retaliation against me", value: "retaliation_fear" },
+                            { text: "Lack of concrete proof", value: "evidence_concern" },
+                            { text: "Damage to work relationships", value: "relationship_impact" },
+                            { text: "Won't be taken seriously", value: "institutional_distrust" }
+                        ]
+                    },
+                    {
+                        question: "Who else might be affected?",
+                        options: [
+                            { text: "Several colleagues have mentioned it", value: "widespread_impact" },
+                            { text: "Mainly concerned about my situation", value: "personal_focus" },
+                            { text: "Affects hiring and promotions broadly", value: "systemic_impact" },
+                            { text: "New employees from certain groups struggle", value: "newcomer_patterns" }
+                        ]
+                    },
+                    {
+                        question: "Preferred way to address it?",
+                        options: [
+                            { text: "Document everything first", value: "documentation_first" },
+                            { text: "Speak with HR or management", value: "internal_reporting" },
+                            { text: "Consult employment attorney", value: "legal_consultation" },
+                            { text: "Talk with trusted colleagues", value: "peer_consultation" }
+                        ]
+                    },
+                    {
+                        question: "Most important outcome?",
+                        options: [
+                            { text: "Behavior stops and policies improve", value: "systemic_change" },
+                            { text: "My situation improves, I feel protected", value: "personal_protection" },
+                            { text: "Company investigates thoroughly", value: "institutional_response" },
+                            { text: "Understand my legal rights and options", value: "knowledge_empowerment" }
+                        ]
+                    }
+                ]
+            },
+{
+                id: 'ethical-dilemma',
+                title: 'Ethical Dilemma',
+                description: 'You\'ve discovered practices you believe are unethical - cutting corners, misleading customers, or violating regulations.',
+                tags: ['ethics', 'integrity', 'whistleblowing', 'values'],
+                keywords: ['ethical', 'unethical', 'integrity', 'whistleblow', 'wrong'],
+                steps: [
+                    {
+                        question: "How serious is the ethical issue?",
+                        options: [
+                            { text: "Could cause real harm to people", value: "harm_potential" },
+                            { text: "Against policy but not immediate harm", value: "policy_violation" },
+                            { text: "Gray area, people might disagree", value: "gray_area" },
+                            { text: "Violates my values but may be standard", value: "personal_values" }
+                        ]
+                    },
+                    {
+                        question: "Biggest concern about speaking up?",
+                        options: [
+                            { text: "Could lose job or damage career", value: "career_risk" },
+                            { text: "Might be wrong about the situation", value: "accuracy_doubt" },
+                            { text: "Company might retaliate", value: "retaliation_concern" },
+                            { text: "Nothing will change anyway", value: "futility_fear" }
+                        ]
+                    },
+                    {
+                        question: "Who else knows about this?",
+                        options: [
+                            { text: "Multiple colleagues, no one addresses it", value: "widespread_knowledge" },
+                            { text: "I'm one of few who noticed", value: "limited_awareness" },
+                            { text: "Management aware but ignoring it", value: "willful_ignorance" },
+                            { text: "Concerns were raised but dismissed", value: "previous_dismissal" }
+                        ]
+                    },
+                    {
+                        question: "Most appropriate approach?",
+                        options: [
+                            { text: "Raise internally with management first", value: "internal_escalation" },
+                            { text: "Document everything carefully", value: "evidence_gathering" },
+                            { text: "Seek external advice from attorney", value: "external_consultation" },
+                            { text: "Address directly with those involved", value: "direct_approach" }
+                        ]
+                    },
+                    {
+                        question: "Desired outcome?",
+                        options: [
+                            { text: "Unethical practices stop", value: "systemic_correction" },
+                            { text: "Maintain integrity and protect career", value: "personal_integrity" },
+                            { text: "Culture becomes more ethical", value: "cultural_change" },
+                            { text: "Understand my legal protections", value: "rights_awareness" }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        // Assessment and feedback data
+    var assessments = {
+    // --- Taking Credit ---
+    "emotional_immediate": "High emotional response detected. You want to call this out right away.",
+    "logical_systematic": "Analytical approach detected. You prefer to gather evidence and build a case.",
+    "avoidant_minimize": "Avoidance detected. You may be minimizing the impact to avoid conflict.",
+    "emotional_defensive": "Defensiveness detected. You want recognition and to defend your contributions.",
+    "social_harmony": "Concern about harmony detected. You want to avoid seeming petty.",
+    "effectiveness_doubt": "Doubt detected. You're worried nothing will change.",
+    "logical_preparation": "Preparation focus detected. You feel you need strong evidence.",
+    "defensive_anticipation": "Defensive anticipation detected. You expect negative pushback.",
+    "passive_optimism": "Optimism detected. You hope the problem will resolve naturally.",
+    "emotional_awareness": "Emotional awareness detected. You're aware of resentment building.",
+    "logical_consequences": "Consequences focus detected. You're thinking of long-term impacts.",
+    "strategic_avoidance": "Avoidant strategy detected. You prefer to work around the person.",
+    "direct_professional": "Direct approach detected. You want a professional conversation.",
+    "escalation_guidance": "Escalation detected. You want a manager's guidance.",
+    "strategic_visibility": "Visibility strategy detected. You want credit without confrontation.",
+    "peer_consultation": "Collaboration detected. You'd like advice from peers.",
+    "ready_direct": "Action readiness detected. You're prepared to address this now.",
+    "prepare_practice": "Preparation detected. You want to rehearse first.",
+    "consultation_first": "Consultation detected. You prefer talking it through first.",
+    "uncertain_action": "Uncertainty detected. You're unsure if this is worth addressing.",
+
+    // --- Micromanager ---
+    "emotional_frustration": "Frustration detected. You feel mistrusted and micromanaged.",
+    "logical_understanding": "Understanding detected. You see their intent but feel it's inefficient.",
+    "self_doubt": "Self-doubt detected. You wonder if you need to earn more trust.",
+    "confidence_erosion": "Confidence erosion detected. Micromanagement is undermining you.",
+    "pressure_understanding": "Understanding detected. You see their behavior as pressure-driven.",
+    "style_awareness": "Awareness detected. This may just be their style.",
+    "trust_deficit": "Trust issue detected. You feel they don't trust you.",
+    "insecurity_projection": "Projection detected. Their insecurities may be showing.",
+    "efficiency_loss": "Efficiency loss detected. Reporting takes more time than working.",
+    "confidence_impact": "Confidence issue detected. You doubt your own judgment.",
+    "development_stagnation": "Stagnation detected. You're not growing in your role.",
+    "concentration_disruption": "Disruption detected. Constant interruptions break your flow.",
+    "proactive_communication": "Proactive detected. You'd like to update them regularly.",
+    "boundary_clarification": "Clarification detected. You want clearer decision boundaries.",
+    "style_discussion": "Discussion detected. You'd like to talk about working styles.",
+    "trust_building": "Trust building detected. You'd over-communicate to gain freedom.",
+    "autonomy_increase": "Autonomy detected. You'd like more independence.",
+    "expectation_clarity": "Clarity detected. You want better expectations.",
+    "relationship_improvement": "Relationship detected. You value mutual trust.",
+    "personal_restoration": "Personal restoration detected. You want your confidence back.",
+
+    // --- Underperformer ---
+    "direct_address": "Direct approach detected. You want to discuss performance.",
+    "supportive_approach": "Supportive detected. You see they may need help, not criticism.",
+    "escalation_preferred": "Escalation detected. You prefer management handle this.",
+    "avoidant_compensation": "Compensation detected. You'd rather pick up the slack.",
+    "perception_worry": "Perception concern detected. You fear seeming controlling.",
+    "conflict_anticipation": "Conflict concern detected. You expect defensiveness.",
+    "authority_limitation": "Authority limitation detected. You doubt your authority.",
+    "relationship_risk": "Relationship risk detected. You fear permanent damage.",
+    "leadership_credibility": "Credibility concern detected. You fear leadership looks weak.",
+    "team_morale": "Team morale concern detected. Fairness is dropping.",
+    "standard_erosion": "Standards concern detected. Performance expectations may erode.",
+    "performance_leveling": "Leveling detected. Others may lower their effort too.",
+    "supportive_intervention": "Supportive action detected. You'd offer help.",
+    "formal_escalation": "Formal escalation detected. You'd document and escalate.",
+    "peer_feedback": "Peer feedback detected. You'd talk directly as a peer.",
+    "self_escalation": "Self-escalation detected. You'd ask them to talk to their manager.",
+    "performance_improvement": "Improvement detected. You want better performance.",
+    "proper_management": "Management detected. You want managers involved.",
+    "team_harmony": "Harmony detected. You want better team dynamics.",
+    "skill_development": "Skill focus detected. You want to learn for next time.",
+
+    // --- Unfair Workload ---
+    "emotional_exploitation": "Exploitation detected. You feel taken advantage of.",
+    "rationalize_competence": "Competence detected. You justify heavier load.",
+    "logical_documentation": "Documentation detected. You want to show evidence.",
+    "fear_perception": "Perception fear detected. You don't want to look weak.",
+    "awareness_gap": "Awareness detected. Your manager may not see your load.",
+    "boundary_weakness": "Boundary detected. You admit saying yes too often.",
+    "political_dynamics": "Politics detected. Favoritism may be involved.",
+    "system_failure": "System failure detected. Work distribution feels broken.",
+    "burnout_impact": "Burnout detected. Work quality is declining.",
+    "life_balance": "Balance detected. Your personal life is impacted.",
+    "colleague_resentment": "Resentment detected. You're bitter toward peers.",
+    "exit_consideration": "Exit detected. You're considering leaving.",
+    "direct_manager": "Manager detected. You'd raise this directly.",
+    "evidence_building": "Evidence detected. You'd track your hours.",
+    "boundary_setting": "Boundary detected. You'd say no more often.",
+    "hr_consultation": "HR detected. You'd consult HR.",
+    "equity_achievement": "Equity detected. You want fair distribution.",
+    "compensation_request": "Compensation detected. You want recognition or pay.",
+    "balance_restoration": "Balance detected. You want better work-life balance.",
+    "clarity_systems": "Clarity detected. You want transparent workload systems.",
+
+    // --- Burnout ---
+    "physical_exhaustion": "Burnout symptom detected. Rest doesn't restore you.",
+    "cynicism": "Cynicism detected. Negativity may be protective.",
+    "performance_decline": "Performance decline detected. Focus is slipping.",
+    "apathy": "Apathy detected. You've lost interest in what mattered.",
+    "workload_overload": "Overload detected. The workload is crushing.",
+    "control_deficit": "Control issue detected. Lack of autonomy fuels burnout.",
+    "values_mismatch": "Values mismatch detected. Work doesn't align with you.",
+    "recognition_deficit": "Recognition gap detected. Lack of appreciation hurts.",
+    "push_through": "Push-through detected. You're trying to grind harder.",
+    "ineffective_rest": "Rest ineffective detected. Time off hasn't helped.",
+    "no_action": "Survival mode detected. You're just getting by.",
+    "boundary_attempts": "Boundaries attempted but failing.",
+    "pride_barrier": "Pride detected. Admitting struggle feels hard.",
+    "help_seeking_difficulty": "Help-seeking difficulty detected.",
+    "financial_constraint": "Financial pressure detected. Change feels risky.",
+    "solution_uncertainty": "Uncertainty detected. You're unsure what helps.",
+    "workload_reduction": "Workload reduction detected. You need fewer tasks.",
+    "extended_rest": "Extended rest detected. True recovery requires time.",
+    "meaning_restoration": "Meaning restoration detected. Purpose is missing.",
+    "role_reconsideration": "Role reconsideration detected. You may need change.",
+
+    // --- Difficult Feedback ---
+    "authority_concern": "Authority concern detected. They may not respect you.",
+    "defensive_anticipation": "Defensiveness detected. You expect resistance.",
+    "relationship_risk": "Relationship risk detected. You fear damage.",
+    "escalation_fear": "Escalation risk detected. They could escalate upward.",
+    "over_softening": "Softening detected. Message may lose impact.",
+    "direct_approach": "Directness detected. You worry about seeming harsh.",
+    "evidence_based": "Evidence detected. Documentation feels safer.",
+    "sandwich_method": "Sandwich method detected. You cushion feedback.",
+    "improvement_focus": "Improvement focus detected. You want genuine change.",
+    "documentation_priority": "Documentation detected. You prepare for escalation.",
+    "awareness_balance": "Balance concern detected. You want awareness without morale damage.",
+    "boundary_setting": "Boundary detected. You want clear expectations.",
+    "stay_factual": "Focus detected. Staying calm with examples is your goal.",
+    "empathetic_approach": "Empathy detected. You'd pause to acknowledge feelings.",
+    "assert_authority": "Authority assertion detected. You'd remind them of your role.",
+    "defer_approach": "Deferral detected. You'd reschedule if defensive.",
+    "skill_development": "Development focus detected. You want coaching skills.",
+    "organizational_support": "Support detected. You want backup from above.",
+    "validation_seeking": "Validation detected. You want confidence you're right.",
+    "policy_support": "Policy detected. You want clear rules to cite.",
+
+    // --- Team Conflict ---
+    "immediate_intervention": "Intervention detected. You want to mediate now.",
+    "hands_off_approach": "Hands-off detected. You prefer they resolve it themselves.",
+    "investigative_approach": "Investigation detected. You'd hear both sides first.",
+    "authoritative_approach": "Authority detected. You'd take charge decisively.",
+    "favoritism_concern": "Favoritism concern detected. You fear appearing biased.",
+    "contagion_worry": "Contagion worry detected. You fear it spreading.",
+    "popularity_concern": "Popularity concern detected. You worry about unpopular decisions.",
+    "information_gap": "Information gap detected. You feel you lack context.",
+    "group_mediation": "Group mediation detected. You'd bring them together.",
+    "staged_approach": "Staged approach detected. Individual talks then joint meeting.",
+    "professional_standard": "Standards detected. You'd set clear boundaries.",
+    "minimal_involvement": "Minimal involvement detected. You'd avoid unless necessary.",
+    "relationship_repair": "Relationship repair detected. You want them friendly again.",
+    "functional_coexistence": "Coexistence detected. Professional interaction is enough.",
+    "structural_solution": "Structural solution detected. You'd restructure work.",
+    "separation_consideration": "Separation detected. You'd consider team changes.",
+    "skill_building": "Skill building detected. You want conflict resolution training.",
+    "organizational_backup": "Backup detected. You want HR or senior support.",
+    "fact_finding": "Fact-finding detected. You need more information.",
+    "policy_framework": "Policy framework detected. You want clear behavior standards.",
+
+    // --- Promotion Passed ---
+    "emotional_anger": "Anger detected. You feel this is unfair.",
+    "logical_analysis": "Analysis detected. You want to understand what's missing.",
+    "self_doubt": "Self-doubt detected. You wonder if you weren't ready.",
+    "exit_strategy": "Exit strategy detected. You're considering leaving.",
+    "political_factors": "Politics detected. You see favoritism at play.",
+    "visibility_gap": "Visibility gap detected. You didn't communicate achievements well.",
+    "culture_mismatch": "Culture mismatch detected. Company doesn't value your work.",
+    "skill_gap": "Skill gap detected. You need specific development.",
+    "pattern_concern": "Pattern concern detected. You fear being overlooked again.",
+    "investment_regret": "Regret detected. You feel time was wasted.",
+    "clarity_lack": "Clarity lack detected. You don't understand requirements.",
+    "motivation_impact": "Motivation impact detected. Your engagement will suffer.",
+    "feedback_seeking": "Feedback seeking detected. You want to understand the decision.",
+    "visibility_strategy": "Visibility strategy detected. You'll make contributions clearer.",
+    "external_options": "External exploration detected. You're looking elsewhere.",
+    "internal_planning": "Internal planning detected. You want career discussions.",
+    "gracious_professional": "Professionalism detected. You'll support them despite feelings.",
+    "limited_interaction": "Limited interaction detected. You'll minimize contact.",
+    "competitive_motivation": "Competitive motivation detected. You'll use this as fuel.",
+    "learning_opportunity": "Learning opportunity detected. You'll study their success.",
+
+    // --- Discrimination ---
+    "pattern_recognition": "Pattern recognition detected. You see clear documentation.",
+    "incident_uncertainty": "Uncertainty detected. You worry about reading too much into it.",
+    "shared_experiences": "Shared experience detected. Others report similar treatment.",
+    "subtle_consistency": "Subtle consistency detected. Treatment differs in small ways.",
+    "retaliation_fear": "Retaliation fear detected. You worry about consequences.",
+    "evidence_concern": "Evidence concern detected. You lack concrete proof.",
+    "relationship_impact": "Relationship impact detected. You fear damaged connections.",
+    "institutional_distrust": "Distrust detected. You doubt you'll be taken seriously.",
+    "widespread_impact": "Widespread impact detected. Multiple colleagues are affected.",
+    "personal_focus": "Personal focus detected. You're mainly concerned with your situation.",
+    "systemic_impact": "Systemic impact detected. This affects hiring and promotions broadly.",
+    "newcomer_patterns": "Newcomer patterns detected. Certain groups struggle from the start.",
+    "documentation_first": "Documentation first detected. You want to record everything.",
+    "internal_reporting": "Internal reporting detected. You'd speak with HR or management.",
+    "legal_consultation": "Legal consultation detected. You'd consult an employment attorney.",
+    "peer_consultation": "Peer consultation detected. You'd talk with trusted colleagues.",
+    "systemic_change": "Systemic change detected. You want behavior and policy improvements.",
+    "personal_protection": "Personal protection detected. You want your situation improved.",
+    "institutional_response": "Institutional response detected. You want thorough investigation.",
+    "knowledge_empowerment": "Knowledge empowerment detected. You want to understand your rights.",
+
+    // --- Ethical Dilemma ---
+    "harm_potential": "Harm potential detected. This could hurt people.",
+    "policy_violation": "Policy violation detected. It's against rules but not immediately harmful.",
+    "gray_area": "Gray area detected. People might disagree on this.",
+    "personal_values": "Personal values detected. It violates your standards.",
+    "career_risk": "Career risk detected. Speaking up could cost your job.",
+    "accuracy_doubt": "Accuracy doubt detected. You might be wrong about the situation.",
+    "retaliation_concern": "Retaliation concern detected. Company might respond negatively.",
+    "futility_fear": "Futility fear detected. You doubt anything will change.",
+    "widespread_knowledge": "Widespread knowledge detected. Many know, none act.",
+    "limited_awareness": "Limited awareness detected. Few have noticed this.",
+    "willful_ignorance": "Willful ignorance detected. Management knows but ignores it.",
+    "previous_dismissal": "Previous dismissal detected. Concerns were raised and dismissed.",
+    "internal_escalation": "Internal escalation detected. You'd raise this with management first.",
+    "evidence_gathering": "Evidence gathering detected. You'd document carefully.",
+    "external_consultation": "External consultation detected. You'd seek attorney advice.",
+    "direct_approach": "Direct approach detected. You'd address those involved.",
+    "systemic_correction": "Systemic correction detected. You want unethical practices to stop.",
+    "personal_integrity": "Personal integrity detected. You want to maintain values and career.",
+    "cultural_change": "Cultural change detected. You want more ethical workplace culture.",
+    "rights_awareness": "Rights awareness detected. You want to understand legal protections."};
+
+        var feedbacks = [
+            "It's natural to have strong reactions to workplace challenges. The key is recognizing your response and choosing how to channel it constructively.",
+            "Your concerns about addressing this situation are completely valid. Most workplace conflicts involve weighing these same considerations about relationships and effectiveness.",
+            "Thinking through potential consequences shows mature judgment. Consider what might happen if you take action versus if you don't address the situation.",
+            "Focusing on long-term professional benefit is wise. What choice would best serve your career growth and workplace relationships?",
+            "Taking time to prepare and seek input isn't delaying—it's being strategic. You're building toward more effective action."
+        ];
+
+        // GLOBAL FUNCTION DECLARATIONS - These must be at global scope for HTML onclick handlers
+        function showAbout() {
+            document.getElementById('aboutOverlay').classList.remove('hidden');
+        }
+
+        function closeAbout() {
+            document.getElementById('aboutOverlay').classList.add('hidden');
+        }
+
+        function startApp() {
+            showScenarioSelection();
+        }
+
+        function viewSessions() {
+            alert('Session history feature coming soon!');
+        }
+
+        function selectScenario(scenarioId) {
+            selectedScenarioId = scenarioId;
+            var cards = document.querySelectorAll('.scenario-card');
+            for (var i = 0; i < cards.length; i++) {
+                cards[i].classList.remove('selected');
+            }
+            
+            var scenarioIndex = -1;
+            for (var j = 0; j < scenarios.length; j++) {
+                if (scenarios[j].id === scenarioId) {
+                    scenarioIndex = j;
+                    break;
+                }
+            }
+            
+            if (scenarioIndex >= 0 && cards[scenarioIndex]) {
+                cards[scenarioIndex].classList.add('selected');
+            }
+            
+            showModeSelection();
+        }
+
+        function selectMode(mode) {
+            selectedMode = mode;
+            var modeCards = document.querySelectorAll('.mode-card');
+            for (var i = 0; i < modeCards.length; i++) {
+                modeCards[i].classList.remove('selected');
+            }
+            
+            var modeTypes = ['rapid', 'guided'];
+            var modeIndex = modeTypes.indexOf(mode);
+            if (modeIndex >= 0 && modeCards[modeIndex]) {
+                modeCards[modeIndex].classList.add('selected');
+            }
+            
+            document.getElementById('startGameBtn').style.display = 'inline-block';
+        }
+
+        function startSelectedGame() {
+            if (!selectedScenarioId || !selectedMode) return;
+            
+            var scenario = null;
+            for (var i = 0; i < scenarios.length; i++) {
+                if (scenarios[i].id === selectedScenarioId) {
+                    scenario = scenarios[i];
+                    break;
+                }
+            }
+            
+            if (!scenario) return;
+            
+            currentStep = 0;
+            selectedAnswers = [];
+            currentScenario = JSON.parse(JSON.stringify(scenario));
+            
+            showScreen('gameScreen');
+            document.getElementById('sessionName').textContent = 
+                scenario.title + ' - ' + (selectedMode === 'rapid' ? 'Rapid Fire' : 'Guided Journey');
+            showCurrentStep();
+        }
+
+        function nextStep() {
+            if (selectedMode === 'guided') {
+                showFeedback();
+                startCountdown();
+            } else {
+                proceedToNextStep();
+            }
+        }
+
+        function goHome() {
+            if (gameTimer) {
+                clearInterval(gameTimer);
+                gameTimer = null;
+            }
+            
+            selectedMode = null;
+            selectedScenarioId = null;
+            currentStep = 0;
+            selectedAnswers = [];
+            
+            var modeCards = document.querySelectorAll('.mode-card');
+            for (var i = 0; i < modeCards.length; i++) {
+                modeCards[i].classList.remove('selected');
+            }
+            
+            var scenarioCards = document.querySelectorAll('.scenario-card');
+            for (var j = 0; j < scenarioCards.length; j++) {
+                scenarioCards[j].classList.remove('selected');
+            }
+            
+            document.getElementById('modeSelectionSection').style.display = 'none';
+            document.getElementById('startGameBtn').style.display = 'none';
+            
+            showScreen('homeScreen');
+        }
+
+        function filterScenarios() {
+            var searchBox = document.getElementById('searchBox');
+            if (!searchBox) return;
+            
+            var searchTerm = searchBox.value.toLowerCase();
+            var cards = document.querySelectorAll('.scenario-card');
+            
+            for (var i = 0; i < scenarios.length; i++) {
+                var scenario = scenarios[i];
+                var card = cards[i];
+                if (!card) continue;
+                
+                var matchesSearch = searchTerm === '';
+                
+                if (!matchesSearch) {
+                    // Check keywords
+                    for (var j = 0; j < scenario.keywords.length; j++) {
+                        if (scenario.keywords[j].indexOf(searchTerm) !== -1) {
+                            matchesSearch = true;
+                            break;
+                        }
+                    }
+                }
+                
+                if (!matchesSearch && scenario.title.toLowerCase().indexOf(searchTerm) !== -1) {
+                    matchesSearch = true;
+                }
+                
+                if (!matchesSearch && scenario.description.toLowerCase().indexOf(searchTerm) !== -1) {
+                    matchesSearch = true;
+                }
+                
+                card.style.display = matchesSearch ? 'block' : 'none';
+            }
+        }
+
+        // INTERNAL HELPER FUNCTIONS
+        function showScreen(screenId) {
+            var screens = ['homeScreen', 'scenarioScreen', 'gameScreen', 'resultsScreen'];
+            for (var i = 0; i < screens.length; i++) {
+                var element = document.getElementById(screens[i]);
+                if (element) element.classList.add('hidden');
+            }
+            var targetScreen = document.getElementById(screenId);
+            if (targetScreen) targetScreen.classList.remove('hidden');
+        }
+
+        function showScenarioSelection() {
+            showScreen('scenarioScreen');
+            populateScenarios();
+            document.getElementById('searchBox').value = '';
+        }
+
+        function populateScenarios() {
+            var grid = document.getElementById('scenarioGrid');
+            if (!grid) return;
+            
+            grid.innerHTML = '';
+            for (var i = 0; i < scenarios.length; i++) {
+                var scenario = scenarios[i];
+                var card = document.createElement('div');
+                card.className = 'scenario-card';
+                card.onclick = (function(id) {
+                    return function() { selectScenario(id); };
+                })(scenario.id);
+                
+                var tagsHtml = '';
+                for (var j = 0; j < scenario.tags.length; j++) {
+                    tagsHtml += '<span class="tag">' + scenario.tags[j] + '</span>';
+                }
+                
+                card.innerHTML = 
+                    '<div class="scenario-title">' + scenario.title + '</div>' +
+                    '<div class="scenario-description">' + scenario.description + '</div>' +
+                    '<div class="scenario-tags">' + tagsHtml + '</div>';
+                
+                grid.appendChild(card);
+            }
+        }
+
+        function showModeSelection() {
+            document.getElementById('modeSelectionSection').style.display = 'block';
+            document.getElementById('modeSelectionSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showCurrentStep() {
+            if (!currentScenario || currentStep >= currentScenario.steps.length) return;
+            
+            var step = currentScenario.steps[currentStep];
+            
+            document.getElementById('scenarioTitle').textContent = 
+                currentStep === 0 ? currentScenario.title : 'Step ' + (currentStep + 1);
+            document.getElementById('scenarioText').textContent = 
+                currentStep === 0 ? currentScenario.description : '';
+            document.getElementById('questionText').textContent = step.question;
+            document.getElementById('currentStepDisplay').textContent = currentStep + 1;
+            
+            var progress = ((currentStep + 1) / currentScenario.steps.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            
+            populateOptions(step);
+            resetFeedbackBoxes();
+            document.getElementById('nextBtn').disabled = true;
+        }
+
+        function populateOptions(step) {
+            var container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+            
+            for (var i = 0; i < step.options.length; i++) {
+                var option = step.options[i];
+                var optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.textContent = option.text;
+                optionDiv.onclick = (function(index, value, element) {
+                    return function() { selectOption(index, value, element); };
+                })(i, option.value, optionDiv);
+                container.appendChild(optionDiv);
+            }
+        }
+
+        function selectOption(index, value, element) {
+            var options = document.querySelectorAll('.option');
+            for (var i = 0; i < options.length; i++) {
+                options[i].classList.remove('selected');
+            }
+            element.classList.add('selected');
+            
+            selectedAnswers[currentStep] = value;
+            
+            if (selectedMode === 'guided') {
+                showAssessment(value);
+            }
+            
+            document.getElementById('nextBtn').disabled = false;
+        }
+
+        function resetFeedbackBoxes() {
+            var assessmentBox = document.getElementById('assessmentBox');
+            var feedbackSection = document.getElementById('feedbackSection');
+            
+            assessmentBox.classList.add('hidden');
+            feedbackSection.classList.add('hidden');
+            
+            document.getElementById('assessmentMain').textContent = '';
+            document.getElementById('feedbackText').textContent = '';
+        }
+
+
+        function showAssessment(selectedValue) {
+            var assessmentText = assessments[selectedValue] || 'Analyzing your response pattern...';
+            var assessmentBox = document.getElementById('assessmentBox');
+            var assessmentMain = document.getElementById('assessmentMain');
+            
+            assessmentMain.textContent = assessmentText;
+            assessmentBox.classList.remove('hidden');
+        }
+
+        function showFeedback() {
+            var feedbackText = feedbacks[currentStep] || "You're thinking through this situation thoughtfully.";
+            var feedbackSection = document.getElementById('feedbackSection');
+            
+            document.getElementById('feedbackText').textContent = feedbackText;
+            feedbackSection.classList.remove('hidden');
+        }
+
+        function startCountdown() {
+            var nextBtn = document.getElementById('nextBtn');
+            var countdown = 7;
+            
+            nextBtn.textContent = 'Continue (' + countdown + 's)';
+            
+            gameTimer = setInterval(function() {
+                countdown--;
+                if (countdown > 0) {
+                    nextBtn.textContent = 'Continue (' + countdown + 's)';
+                } else {
+                    clearInterval(gameTimer);
+                    gameTimer = null;
+                    proceedToNextStep();
+                }
+            }, 1000);
+            
+            nextBtn.onclick = function() {
+                if (gameTimer) {
+                    clearInterval(gameTimer);
+                    gameTimer = null;
+                }
+                proceedToNextStep();
+            };
+        }
+
+        function proceedToNextStep() {
+            if (gameTimer) {
+                clearInterval(gameTimer);
+                gameTimer = null;
+            }
+            
+            resetFeedbackBoxes();
+            
+            currentStep++;
+            if (currentStep >= currentScenario.steps.length) {
+                showResults();
+            } else {
+                showCurrentStep();
+            }
+            
+            document.getElementById('nextBtn').onclick = nextStep;
+            document.getElementById('nextBtn').textContent = 'Continue';
+        }
+
+        function showResults() {
+            showScreen('resultsScreen');
+            
+            var emotionalCount = 0;
+            var logicalCount = 0;
+            var directCount = 0;
+            var avoidantCount = 0;
+            var strategicCount = 0;
+            var supportSeekingCount = 0;
+            
+            // Count response patterns
+            for (var i = 0; i < selectedAnswers.length; i++) {
+                var answer = selectedAnswers[i];
+                if (!answer) continue;
+                
+                if (answer.indexOf('emotional') !== -1) emotionalCount++;
+                if (answer.indexOf('logical') !== -1) logicalCount++;
+                if (answer.indexOf('direct') !== -1 || answer.indexOf('ready') !== -1) directCount++;
+                if (answer.indexOf('avoidant') !== -1 || answer.indexOf('minimize') !== -1 || answer.indexOf('uncertain') !== -1) avoidantCount++;
+                if (answer.indexOf('strategic') !== -1 || answer.indexOf('preparation') !== -1 || answer.indexOf('evidence') !== -1) strategicCount++;
+                if (answer.indexOf('consultation') !== -1 || answer.indexOf('escalation') !== -1 || answer.indexOf('peer') !== -1) supportSeekingCount++;
+            }
+            
+            // Create unique opening based on specific choices made
+            var openingText = "";
+            var firstAnswer = selectedAnswers[0] || "";
+            var lastAnswer = selectedAnswers[selectedAnswers.length - 1] || "";
+            
+            // Analyze the journey from first to last response
+            if (firstAnswer.indexOf('emotional') !== -1 && lastAnswer.indexOf('ready') !== -1) {
+                openingText = "You started with strong feelings about this situation and ended ready to take action. This journey from emotional awareness to decisiveness shows healthy processing. ";
+            } else if (firstAnswer.indexOf('logical') !== -1 && lastAnswer.indexOf('consultation') !== -1) {
+                openingText = "You began with analytical thinking and concluded that input from others would be valuable. This evolution from independent analysis to collaborative decision-making shows wisdom. ";
+            } else if (firstAnswer.indexOf('avoidant') !== -1 && lastAnswer.indexOf('direct') !== -1) {
+                openingText = "Interestingly, you moved from initial reluctance to engage toward a more direct approach. This shift suggests you worked through your hesitations as you considered the situation more deeply. ";
+            } else if (emotionalCount > logicalCount && strategicCount >= 1) {
+                openingText = "You've balanced emotional awareness with strategic thinking throughout this scenario. This combination of heart and planning often leads to authentic, well-considered actions. ";
+            } else if (logicalCount > emotionalCount && supportSeekingCount >= 1) {
+                openingText = "Your responses blend systematic analysis with recognition that other perspectives matter. This analytical yet collaborative approach serves complex workplace situations well. ";
+            } else if (avoidantCount >= 2) {
+                openingText = "Your responses suggest some caution about engaging directly with this conflict. This isn't necessarily negative - sometimes patience and careful consideration prevent escalation. ";
+            } else {
+                openingText = "Your response pattern shows thoughtful consideration of multiple angles throughout this scenario. ";
+            }
+            
+            var approach = "";
+            var recommendation = "";
+            
+            // Determine primary approach based on strongest pattern
+            var maxCount = Math.max(emotionalCount, logicalCount, directCount, avoidantCount, strategicCount, supportSeekingCount);
+            
+            if (emotionalCount === maxCount && emotionalCount >= 2) {
+                approach = "You consistently acknowledged the emotional dimensions of this workplace challenge. This emotional intelligence is valuable - feelings often signal what matters most professionally.";
+                recommendation = "Consider using this emotional awareness as data. What are these feelings telling you about your values, boundaries, or needs at work? A conversation with a trusted colleague might help you separate the valuable emotional insights from reactive impulses.";
+            } else if (logicalCount === maxCount && logicalCount >= 2) {
+                approach = "Your responses prioritized understanding systems, gathering evidence, and thinking through consequences methodically.";
+                recommendation = "This analytical foundation gives you credibility. Document specific examples and consider presenting your observations as data points rather than complaints. Your systematic approach can help others see patterns they might have missed.";
+            } else if (directCount === maxCount && directCount >= 1) {
+                approach = "You showed readiness to address this situation head-on rather than hoping it resolves itself.";
+                recommendation = "Your action orientation is an asset. Consider the timing, setting, and framing of your direct approach. Sometimes the most direct path requires some strategic planning to be truly effective.";
+            } else if (avoidantCount === maxCount && avoidantCount >= 2) {
+                approach = "Your responses suggest preference for indirect approaches or hoping the situation improves without direct intervention.";
+                recommendation = "There's wisdom in not rushing into every conflict. However, consider whether avoidance is protecting something valuable (like team harmony) or preventing necessary growth. Sometimes small, early interventions prevent bigger problems later.";
+            } else if (strategicCount === maxCount && strategicCount >= 2) {
+                approach = "You consistently favored building evidence, preparing carefully, and creating strong foundations before acting.";
+                recommendation = "This preparation serves you well in complex workplace dynamics. Set a timeline for your preparation phase - sometimes we can over-prepare as a way of avoiding action. Your thorough approach will give you confidence when you do engage.";
+            } else if (supportSeekingCount === maxCount && supportSeekingCount >= 2) {
+                approach = "You repeatedly recognized the value of input from managers, colleagues, or other sources of guidance.";
+                recommendation = "This collaborative instinct helps you make better decisions and builds allies. Choose your advisors thoughtfully - seek out people who understand your workplace culture and have your professional growth in mind.";
+            } else {
+                approach = "Your responses don't follow a single pattern, suggesting you're weighing multiple factors as the situation develops.";
+                recommendation = "This nuanced thinking serves complex situations well. Trust your ability to synthesize different approaches - sometimes the best solutions combine emotional awareness, logical analysis, and strategic timing.";
+            }
+            
+            // Add scenario-specific insight based on user's actual choices
+            var scenarioInsight = "";
+            if (currentScenario.id === 'taking-credit') {
+                if (strategicCount >= 1) {
+                    scenarioInsight = " Your strategic thinking about credit and recognition shows you understand this is about long-term professional positioning, not just this one incident.";
+                } else if (emotionalCount >= 2) {
+                    scenarioInsight = " The emotional impact you're feeling about credit is valid - recognition feeds our sense of professional value and belonging.";
+                } else {
+                    scenarioInsight = " Credit issues often reflect deeper questions about how value is recognized and rewarded in your workplace.";
+                }
+            } else if (currentScenario.id === 'micromanager') {
+                if (supportSeekingCount >= 1) {
+                    scenarioInsight = " Your interest in getting guidance about micromanagement shows you understand this is a relationship dynamic that often requires external perspective to navigate.";
+                } else if (directCount >= 1) {
+                    scenarioInsight = " Your readiness to address micromanagement directly shows confidence in your professional capabilities and boundaries.";
+                } else {
+                    scenarioInsight = " Micromanagement situations test our patience and professional autonomy in ways that can feel very personal.";
+                }
+            } else if (currentScenario.id === 'unfair-workload') {
+                if (logicalCount >= 2) {
+                    scenarioInsight = " Your analytical approach to workload imbalance positions you well to present concrete data about the disparity.";
+                } else if (emotionalCount >= 2) {
+                    scenarioInsight = " The frustration you're feeling about workload fairness often signals that your professional boundaries and sustainability are at stake.";
+                } else {
+                    scenarioInsight = " Workload imbalances touch on fundamental questions of fairness, capability, and professional respect.";
+                }
+            }
+            
+            var modeInsight = "";
+            if (selectedMode === 'rapid') {
+                modeInsight = "\n\nYour rapid-fire responses suggest you have strong instincts about workplace situations. Trusting these gut reactions while adding some reflection can be a powerful combination.";
+            } else {
+                modeInsight = "\n\nWorking through this scenario step-by-step has likely helped you understand your own thinking patterns better. This kind of reflection builds confidence for real workplace challenges.";
+            }
+            
+            var finalText = openingText + approach + " " + recommendation + scenarioInsight + modeInsight + "\n\nUltimately, you know your workplace and relationships better than anyone. Use these insights as one input into your decision-making, not as the final answer.";
+            
+            document.getElementById('resultsText').textContent = finalText;
+        }
+
+        // INITIALIZATION - Wait for DOM to load
+        document.addEventListener('DOMContentLoaded', function() {
+            showScreen('homeScreen');
+            
+            // Click outside modal to close about dialog
+            document.getElementById('aboutOverlay').onclick = function(e) {
+                if (e.target === this) {
+                    closeAbout();
+                }
+            };
+        });
+    </script></body></html>
